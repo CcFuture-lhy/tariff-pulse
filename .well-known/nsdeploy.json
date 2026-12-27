@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "tariff_pulse",
+      "front_man": "tariff_pulse_assistant",
+      "aliases": [
+        "tariff_pulse",
+        "tariff_pulse_assistant"
+      ],
+      "url": "tariff_pulse"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

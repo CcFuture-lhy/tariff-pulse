@@ -1,0 +1,84 @@
+{
+  "brand": "TariffPulse Regulatory Registry",
+  "networks": [
+    {
+      "name": "tariff_pulse",
+      "front_man": "tariff_pulse_assistant",
+      "hocon": "./tariff_pulse.network.json",
+      "description": "Look up 2026 cross-border regulatory advisories (Section 321/301, EU GPSR/IOSS, UK VAT), FTA Rules of Origin (USMCA, EVFTA, CEPA, ChAFTA), mandatory HS safety checklists, and pin SHA-256 watchlist bookmarks.",
+      "tags": [
+        "agentified-website",
+        "trade-compliance",
+        "fta-origin",
+        "tariffs",
+        "regulatory-registry"
+      ],
+      "sample_queries": [
+        "What 2026 regulatory advisories apply to shipping baby gear from China to the United States?",
+        "Does stainless steel cookware shipped from Mexico to the US qualify for USMCA 0% preferential duty, and what proof of origin is required?",
+        "Give me the mandatory compliance and certification checklist for small kitchen appliances entering Japan.",
+        "Pin advisory ADV-US-321-CN to my compliance watchlist.",
+        "Can you issue a binding CBP tariff ruling or register my EU Responsible Person?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Public read-only regulatory registry callable by any peer via its action bridge; makes no outbound partner calls."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "tariff_pulse",
+    "front_man": "tariff_pulse_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#14532d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "tariff_pulse",
+        "front_man": "tariff_pulse_assistant",
+        "aliases": [
+          "tariff_pulse",
+          "tariff_pulse_assistant"
+        ],
+        "url": "tariff_pulse"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_registry_state",
+      "lookup_regulatory_advisories",
+      "check_fta_origin_eligibility",
+      "get_compliance_checklist",
+      "bookmark_regulatory_alert"
+    ]
+  }
+}

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TariffPulse — 2026 Cross-Border Regulatory, De Minimis &amp; FTA Origin Registry</title>
+  <meta name="description" content="Open Agentic Web public regulatory registry for 2026 bilateral trade advisories, Section 321/301 status, EU GPSR/IOSS mandates, FTA Rules of Origin, and HS compliance checklists.">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">TP</div>
+        <div>
+          <h1>TariffPulse</h1>
+          <p class="subtitle">Public 2026 regulatory advisories, de minimis notices, and FTA Rules-of-Origin registry.</p>
+        </div>
+      </div>
+      <div class="masthead-meta">
+        <span class="meta-pill">Registry 2026.12-reg</span>
+        <a id="companion-landed-desk-link" class="meta-link" href="https://ccfuture-lhy.github.io/landed-desk/" target="_blank" rel="noopener">Open LandedDesk calculator</a>
+        <a class="meta-link" href="#assistant">Ask registry agent</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel filter-panel" aria-labelledby="filter-heading">
+      <div class="panel-head">
+        <h2 id="filter-heading">Corridor &amp; HS regulatory lookup</h2>
+        <span id="version-indicator" class="mono-tag">v1</span>
+      </div>
+      <form id="filter-form" class="filter-form" novalidate>
+        <label for="origin-select">
+          Origin country
+          <select id="origin-select" name="origin"></select>
+        </label>
+        <label for="destination-select">
+          Destination market
+          <select id="destination-select" name="destination"></select>
+        </label>
+        <label for="category-select">
+          Product category (HS chapter)
+          <select id="category-select" name="category"></select>
+        </label>
+        <button type="submit" class="btn-primary">Check compliance</button>
+      </form>
+      <p id="filter-error" class="form-error" role="alert" hidden></p>
+    </section>
+
+    <div class="registry-grid">
+      <section class="panel" aria-labelledby="advisories-heading">
+        <div class="panel-head">
+          <h2 id="advisories-heading">Active 2026 regulatory advisories</h2>
+          <span id="advisory-count" class="mono-tag">0 active</span>
+        </div>
+        <div id="advisories-list" class="advisories-list"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="fta-heading">
+        <div class="panel-head">
+          <h2 id="fta-heading">FTA Rules of Origin &amp; pre-shipment checklist</h2>
+          <span id="fta-badge" class="mono-tag">MFN</span>
+        </div>
+        <div id="fta-box" class="fta-box"></div>
+        <h3 class="subhead">Mandatory compliance &amp; certification checklist</h3>
+        <ul id="checklist-items" class="checklist"></ul>
+
+        <div class="watchlist-box">
+          <h3>Pin advisory to compliance watchlist</h3>
+          <p class="watchlist-desc">
+            Creates an immutable SHA-256 watchlist bookmark for an active advisory ID in this browser session.
+          </p>
+          <form id="bookmark-form" class="bookmark-form" novalidate>
+            <label for="alert-id-select">
+              Advisory ID
+              <select id="alert-id-select" name="alertId"></select>
+            </label>
+            <button type="submit" class="btn-primary">Pin SHA-256 bookmark</button>
+          </form>
+          <p id="bookmark-error" class="form-error" role="alert" hidden></p>
+          <div id="watchlist-entries" class="watchlist-entries"></div>
+        </div>
+      </section>
+    </div>
+
+    <section id="assistant" class="panel assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask TariffPulse</h2>
+      <p>
+        Ask about 2026 Section 321/301 notices, EU GPSR/IOSS mandates, UK GBP 135 VAT boundaries, USMCA / EVFTA / CEPA / ChAFTA Rules of Origin, mandatory HS safety certifications, or pin an advisory to your session watchlist.
+      </p>
+      <p class="assistant-note">
+        Your messages and public registry lookups go to the LLM provider you select in settings below. Pinning a watchlist bookmark asks your confirmation first.
+      </p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the registry directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section id="interop" class="panel interop-panel" aria-labelledby="interop-heading">
+      <h2 id="interop-heading">Public peer contract &amp; limitations</h2>
+      <div class="interop-grid">
+        <div>
+          <h3>Callable by any Open Agentic Website</h3>
+          <p>
+            TariffPulse's action bridge shares four public read-only tools (<code>get_registry_state</code>, <code>lookup_regulatory_advisories</code>, <code>check_fta_origin_eligibility</code>, <code>get_compliance_checklist</code>) with <code>callerOrigins: ["*"]</code> — never exposing visitor watchlist entries.
+          </p>
+          <p class="mono-line">Manifest: <a href="./agent-manifest.json">agent-manifest.json</a> | Network: <a href="./tariff_pulse.network.json">tariff_pulse.network.json</a></p>
+        </div>
+        <div>
+          <h3>Companion landed-cost calculator</h3>
+          <p>
+            Need deterministic USD &amp; live ECB FX duty calculations, tariff-shock stress tests, or SHA-256 commercial quotes? Open <a href="https://ccfuture-lhy.github.io/landed-desk/" target="_blank" rel="noopener">LandedDesk</a>, which calls TariffPulse directly for 2026 regulatory checks.
+          </p>
+        </div>
+        <div>
+          <h3>Scope &amp; limitations</h3>
+          <p id="limitations-note">
+            TariffPulse provides structured reference summaries of public 2026 trade rules. It does not issue binding customs rulings, file regulatory declarations, certify product labs, or provide licensed legal counsel.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
